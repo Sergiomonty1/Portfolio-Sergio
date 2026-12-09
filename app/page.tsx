@@ -6,6 +6,7 @@ import {
   AboutSection,
   ExperienceSection,
   ProjectsSection,
+  WebsSection,
   ContactSection,
 } from '@/app/components/sections'
 import { CustomCursor } from '@/app/components/CustomCursor'
@@ -20,6 +21,7 @@ export default function Home() {
       <CustomCursor />
       <HeroSection />
       <ProjectsSection />
+      <WebsSection />
       <AboutSection />
       <ExperienceSection />
       <ContactSection />

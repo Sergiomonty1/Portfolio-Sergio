@@ -6,6 +6,7 @@ import { FiLinkedin, FiGithub, FiYoutube } from 'react-icons/fi'
 
 const navItems = [
   { label: 'Portfolio', href: '#projects' },
+  { label: 'Webs', href: '#webs' },
   { label: 'Sobre Mí', href: '#about' },
   { label: 'Experiencia', href: '#experience' },
   { label: 'Contacto', href: '#contact' },
@@ -28,7 +29,7 @@ export const Navbar: React.FC = () => {
           }
         })
       },
-      { threshold: 0.15, rootMargin: '-10% 0px -60% 0px' }
+      { threshold: 0, rootMargin: '-10% 0px -60% 0px' }
     )
 
     const sections = document.querySelectorAll('section[id]')
@@ -111,7 +112,7 @@ const MobileNav: React.FC = () => {
           }
         })
       },
-      { threshold: 0.15, rootMargin: '-10% 0px -60% 0px' }
+      { threshold: 0, rootMargin: '-10% 0px -60% 0px' }
     )
     const sections = document.querySelectorAll('section[id]')
     sections.forEach((section) => observer.observe(section))
@@ -195,9 +196,9 @@ const MobileNav: React.FC = () => {
 
       {/* Floating bottom pill nav */}
       <motion.div
-        className="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 flex items-center gap-1 bg-surface-300/80 backdrop-blur-xl border border-gray-800/60 rounded-full px-2 py-2 shadow-lg shadow-black/40"
-        initial={{ y: 80, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
+        className="fixed bottom-5 left-1/2 z-50 flex items-center gap-0.5 sm:gap-1 max-w-[calc(100vw-1rem)] overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden bg-surface-300/80 backdrop-blur-xl border border-gray-800/60 rounded-full px-1.5 sm:px-2 py-2 shadow-lg shadow-black/40"
+        initial={{ x: '-50%', y: 80, opacity: 0 }}
+        animate={{ x: '-50%', y: 0, opacity: 1 }}
         transition={{ duration: 0.6, delay: 2 }}
       >
         {navItems.map((item) => {
@@ -206,7 +207,7 @@ const MobileNav: React.FC = () => {
             <a
               key={item.href}
               href={item.href}
-              className={`relative px-3.5 py-1.5 text-[11px] font-semibold tracking-wide uppercase rounded-full transition-all duration-300 ${
+              className={`relative px-2 sm:px-3.5 py-1.5 text-[10px] sm:text-[11px] font-semibold tracking-normal sm:tracking-wide uppercase whitespace-nowrap rounded-full transition-all duration-300 ${
                 isActive
                   ? 'text-black bg-accent'
                   : 'text-gray-500 hover:text-white'

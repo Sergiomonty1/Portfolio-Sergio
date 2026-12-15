@@ -7,6 +7,6 @@ export default function robots(): MetadataRoute.Robots {
       allow: '/',
       disallow: ['/admin', '/api'],
     },
-    sitemap: 'https://portfolio-sergio.vercel.app/sitemap.xml',
+    sitemap: 'https://portfolio-sergio-taupe.vercel.app/sitemap.xml',
   }
 }

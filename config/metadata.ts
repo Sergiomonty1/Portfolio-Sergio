@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 
 const APP_NAME = 'Sergio - Desarrollador de Videojuegos'
 const APP_DESCRIPTION = 'Portfolio profesional de Sergio, desarrollador de videojuegos en Unity. Mostrando proyectos, experiencia y capacidades técnicas.'
-const APP_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://portfolio-sergio.vercel.app'
+const APP_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://portfolio-sergio-taupe.vercel.app'
 
 export const metadata: Metadata = {
   metadataBase: new URL(APP_URL),

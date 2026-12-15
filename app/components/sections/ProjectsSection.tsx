@@ -37,7 +37,7 @@ const fallbackProjects: Project[] = [
     shortDescription: 'Aventura 3D con minijuegos arcade y sistema de medallas',
     description: 'Proyecto 3D donde el protagonista se ha quedado encerrado en una sala de recreativos. Para escapar, deberá jugar a las distintas máquinas arcade (Pong, Tetris, Comecocos y más), ganar medallas con sus puntuaciones y acumular las suficientes para comprar la llave en la tienda y poder salir. Incluye sistema de ranking online, múltiples minijuegos con mecánicas únicas, tienda con economía interna y un entorno 3D explorable lleno de detalles retro.',
     technologies: ['Unity 3D', 'C#', 'DOTween', 'Firebase', 'JSON'],
-    image: '/icons/LostInArcadeIcon.png',
+    image: '/icons/LostInArcadeIcon.webp',
     color: 'border-t-blue-400',
     gallery: ['/images/LostInArcade.png', '/images/LostInArcade1.png', '/images/LostInArcade2.png', '/images/LostInArcade3.png', '/images/LostInArcade4.png', '/images/LostInArcade5.png', '/images/LostInArcade6.png', '/images/LostInArcade7.png', '/images/LostInArcade8.png', '/images/LostInArcade9.png'],
   },
@@ -57,7 +57,7 @@ const fallbackProjects: Project[] = [
     shortDescription: 'Shooter multijugador en tiempo real con Photon',
     description: 'Shooter en tercera persona multijugador en tiempo real. El enfoque principal del proyecto es la programación de red: sincronización de estados, netcode, sistema de nombres de jugadores, barras de vida, armas con físicas y spawning. Desarrollado con Photon PUN2.  El arte es secundario, priorizando la arquitectura de red, la latencia mínima y la experiencia de juego fluida entre múltiples jugadores conectados simultáneamente.',
     technologies: ['Unity 3D', 'C#', 'Photon PUN2', 'Networking', 'REST API'],
-    image: '/icons/MultiplayerIcon.png',
+    image: '/icons/MultiplayerIcon.webp',
     color: 'border-t-red-400',
     gallery: ['/images/Multiplayer.png', '/images/Multiplayer1.png'],
   },
@@ -83,6 +83,8 @@ const ProjectCard: React.FC<{ project: Project; index: number; onClick: () => vo
         <img
           src={project.image}
           alt=""
+          loading="lazy"
+          decoding="async"
           className="absolute inset-0 w-full h-full object-cover"
           onError={(e) => { (e.target as HTMLImageElement).style.display = 'none' }}
         />

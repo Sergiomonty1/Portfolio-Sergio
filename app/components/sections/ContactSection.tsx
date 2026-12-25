@@ -10,6 +10,7 @@ export const ContactSection: React.FC = () => {
     email: '',
     subject: '',
     message: '',
+    website: '',
   })
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle')
@@ -36,7 +37,7 @@ export const ContactSection: React.FC = () => {
       const data = await response.json()
       if (data.success) {
         setSubmitStatus('success')
-        setFormState({ name: '', email: '', subject: '', message: '' })
+        setFormState({ name: '', email: '', subject: '', message: '', website: '' })
         setTimeout(() => setSubmitStatus('idle'), 5000)
       } else {
         setSubmitStatus('error')
@@ -107,6 +108,20 @@ export const ContactSection: React.FC = () => {
             <p className="tag-decoration mb-4">{'<form>'}</p>
 
             <form onSubmit={handleSubmit} className="space-y-6">
+              {/* Casilla trampa para robots: las personas no la ven ni llegan a ella */}
+              <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
+                <label>
+                  No rellenes esto
+                  <input
+                    type="text"
+                    name="website"
+                    value={formState.website}
+                    onChange={handleInputChange}
+                    tabIndex={-1}
+                    autoComplete="off"
+                  />
+                </label>
+              </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <input
                   type="text"
